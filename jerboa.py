@@ -124,10 +124,11 @@ def prior(observations, assembly_bias):
     return prior
 
 
-def halotab(observations, cosmology):
+def halotab(observations, cosmology, phase=0):
     keys = ['wp', 'ds'] if observations == 'ggl' else ['xi0', 'xi2', 'xi4']
     return {key: database.read(
-        'AbacusSummit', 0.5, key, tab_config='efficient', i_cosmo=cosmology)
+        'AbacusSummit', 0.5, key, tab_config='efficient', i_cosmo=cosmology,
+        i_phase=phase)
         for key in keys}
 
 

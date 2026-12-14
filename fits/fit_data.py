@@ -33,7 +33,7 @@ def likelihood(param_dict):
 
     mod = {}
 
-    for key in halotab.keys():
+    for key in halotab:
         n, xi = halotab[key].predict(model, check_consistency=False)
         if key == 'ds':
             xi /= 1e12
@@ -56,7 +56,7 @@ if __name__ == '__main__':
     points, log_w, log_l, blobs = sampler.posterior(
         return_as_dict=True, return_blobs=True)
     table = Table(points)
-    for key in blobs[0].keys():
+    for key in blobs[0]:
         table[key] = [b[key] for b in blobs]
     for key in table.colnames:
         table.meta[key] = table[key][np.argmax(log_l)]
